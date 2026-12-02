@@ -316,8 +316,10 @@
     var text = "Booking request " + ref + "\n\n" + r.map(function (x) { return x[0] + ": " + x[1]; }).join("\n");
     var subject = "Lesson request " + ref + ": " + state.lesson.name + " (" + $("#name").value.trim() + ")";
 
+    var web3 = S.formEndpoint === "web3forms";
     var endpoint = S.formEndpoint === "formsubmit"
       ? (S.email ? "https://formsubmit.co/ajax/" + S.email.trim() : "")
+      : web3 ? (S.web3formsKey ? "https://api.web3forms.com/submit" : "")
       : S.formEndpoint;
 
     if (!endpoint) {
@@ -328,8 +330,16 @@
 
     var payload = { _subject: subject, _replyto: $("#email").value.trim(), _template: "table", reference: ref, lessonId: state.lesson.id };
     r.forEach(function (x) { payload[x[0]] = x[1]; });
+    if (web3) {
+      payload.access_key = S.web3formsKey;
+      payload.subject = subject;
+      payload.replyto = payload._replyto;
+      payload.from_name = "OKart booking form";
+    }
     var btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
-    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
+    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
         return res.json().catch(function () { return {}; });
@@ -339,10 +349,18 @@
         if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "not sent");
         finish(ref, false);
       })
-      .catch(function () {
-        err("Sorry, the request didn't go through. Please try again" + (S.email ? ", or email " + S.email : "") + ".");
+      .catch(function (e) {
+        var why = String((e && e.message) || "");
+        if (window.console) console.warn("Booking request not sent:", why);
+        if (location.protocol === "file:") {
+          err("This page is opened as a file on your computer, so it can't send requests. Upload the site to your web host (or open it from a web address) and try again.");
+        } else if (/activat/i.test(why)) {
+          err("Almost there: this booking form hasn't been activated yet. " + (S.email ? "Check " + S.email + " (and spam) for the FormSubmit \"Activate Form\" email, click it, then send again." : ""));
+        } else {
+          err("Sorry, the request didn't go through. Please try again" + (S.email ? ", or email " + S.email : "") + ".");
+        }
       })
-      .then(function () { btn.disabled = false; btn.textContent = "Send request"; });
+      .then(function () { if (timer) clearTimeout(timer); btn.disabled = false; btn.textContent = "Send request"; });
   });
 
   reset();

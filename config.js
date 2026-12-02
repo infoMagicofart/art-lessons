@@ -16,9 +16,12 @@ window.STUDIO = {
   // How booking requests reach you.
   //   "formsubmit" = sent automatically to the email above, through FormSubmit.co (free, no account).
   //                  The first request sends you an "Activate" email: click it once, and you are set.
-  //   A Formspree address such as "https://formspree.io/f/abcd1234" also works.
+  //   "web3forms"  = sent through Web3Forms.com (free, 250 a month): put your access key in web3formsKey below.
+  //   A full address also works: your FormSubmit code ("https://formsubmit.co/ajax/<code>", keeps your email
+  //   out of the form) or a Formspree address such as "https://formspree.io/f/abcd1234".
   // Empty = the site opens the visitor's email app with the request filled in.
-  formEndpoint: "formsubmit",
+  formEndpoint: "https://formsubmit.co/ajax/30e50e2434d97143c022893c476bdbbe",   // FormSubmit, activated for olga.kharchuk@gmail.com
+  web3formsKey: "",   // from web3forms.com, only used when formEndpoint is "web3forms"
 
   // TODO (optional): email that receives Interac e-Transfers. Empty = card link only.
   interacEmail: "",

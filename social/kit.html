@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Social Kit · OKart</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f7f3ec; --paper-2:#efe8dc; --white:#fffdf9; --ink:#162322; --ink-2:#44514f; --night:#121c1c; --teal:#1d6b64; --aqua:#5cc6b4; --aqua-soft:#d6efe9; --magenta:#b8325f; --serif:"Cormorant",Georgia,serif; --sans:"Jost",system-ui,sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ddd; font-family: var(--sans); color: var(--ink); font-variant-numeric: lining-nums; }
+
+  /* Preview board (no ?d=) */
+  body.board { padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  body.board .frame { position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  body.board .frame > .d { transform: scale(.32); transform-origin: 0 0; }
+  body.board .label { font: 600 14px var(--sans); margin-top: 8px; }
+  /* Single render (?d=id) */
+  body.single { background: transparent; }
+  body.single .wrapper { display: none; }
+  body.single .wrapper.on { display: block; }
+  body.single .label { display: none; }
+
+  .d { position: relative; overflow: hidden; }
+  .post { width: 1080px; height: 1350px; }
+  .story { width: 1080px; height: 1920px; }
+  .cover { width: 1640px; height: 624px; }
+  .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* paintings from okart.gallery have a white mat: zoom in past it */
+  img.matted { transform: scale(1.1); }
+  .art, .arts > * { overflow: hidden; }
+
+  .eyebrow { font: 600 26px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--magenta); }
+  .dark .eyebrow { color: var(--aqua); }
+  h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.02; letter-spacing: -.01em; }
+  h1 em, h2 em { color: var(--teal); }
+  .dark h1 em, .dark h2 em { color: var(--aqua); }
+  .dark { background: var(--night); color: #eef5f3; }
+  .logo { height: 70px; }
+  .dark .logo { filter: invert(1); mix-blend-mode: screen; }
+  .paper .logo { mix-blend-mode: multiply; }
+  .pill { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 600 28px var(--sans); }
+  .pill-aqua { background: var(--aqua); color: var(--night); }
+  .pill-magenta { background: var(--magenta); color: #fff; }
+  .pill-ink { background: var(--ink); color: var(--paper); }
+  .handle { font: 500 26px var(--sans); letter-spacing: .04em; }
+  .paper { background: var(--paper); }
+
+  /* 1 · Launch */
+  #post-launch .art { position: absolute; left: 0; right: 0; top: 0; height: 800px; }
+  #post-launch .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  #post-launch .art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 260px; background: linear-gradient(transparent, var(--night)); }
+  #post-launch .txt { position: absolute; left: 80px; right: 80px; top: 720px; }
+  #post-launch h1 { font-size: 118px; margin: 18px 0 22px; }
+  #post-launch p { font-size: 34px; line-height: 1.4; color: #c4d6d2; max-width: 860px; }
+  #post-launch .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* 2 · Meet the teacher */
+  #post-teacher .photo { position: absolute; left: 80px; right: 80px; top: 80px; height: 760px; border-radius: 28px; overflow: hidden; }
+  #post-teacher .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+  #post-teacher .txt { position: absolute; left: 80px; right: 80px; top: 890px; }
+  #post-teacher h1 { font-size: 104px; margin: 14px 0 18px; }
+  #post-teacher p { font-size: 32px; line-height: 1.42; color: var(--ink-2); }
+  #post-teacher .logo { position: absolute; right: 80px; bottom: 60px; height: 64px; }
+
+  /* 3 · Artist by the hour */
+  #post-hourly .fill { object-position: 30% 50%; }
+  #post-hourly .card { position: absolute; left: 70px; right: 70px; bottom: 70px; background: var(--white); border-radius: 30px; padding: 56px 60px 52px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); }
+  #post-hourly h1 { font-size: 96px; margin: 12px 0 10px; }
+  #post-hourly .price { font: 600 64px var(--serif); color: var(--teal); }
+  #post-hourly .price small { font: 400 30px var(--sans); color: var(--ink-2); }
+  #post-hourly ul { list-style: none; margin: 24px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; font-size: 29px; }
+  #post-hourly li { padding-left: 34px; position: relative; }
+  #post-hourly li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 600; }
+  #post-hourly .row { display: flex; justify-content: space-between; align-items: center; }
+
+  /* 4 · Three offers */
+
+  /* 5 · Course */
+  #post-course .fill { opacity: .5; }
+  #post-course::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,28,28,.2) 0%, rgba(18,28,28,.92) 58%); }
+  #post-course .txt { position: absolute; z-index: 2; left: 80px; right: 80px; bottom: 80px; }
+  #post-course h1 { font-size: 116px; margin: 22px 0 26px; }
+  #post-course .when { display: grid; gap: 14px; margin-bottom: 36px; font-size: 34px; }
+  #post-course .when div { padding: 22px 28px; border: 2px solid rgba(255,255,255,.22); border-radius: 18px; }
+  #post-course .when b { color: var(--aqua); font-weight: 600; }
+  #post-course .meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  #post-course .meta > span:not(.pill) { font-size: 28px; color: #c4d6d2; }
+
+  /* 6 · How booking works */
+  #post-steps .strip { position: absolute; left: 0; right: 0; top: 0; height: 300px; }
+  #post-steps .strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  #post-steps .txt { position: absolute; left: 80px; right: 80px; top: 360px; }
+  #post-steps h1 { font-size: 96px; margin: 12px 0 40px; }
+  #post-steps ol { list-style: none; display: grid; gap: 44px; }
+  #post-steps li { display: grid; grid-template-columns: 84px 1fr; gap: 28px; align-items: start; }
+  #post-steps .n { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--aqua-soft); color: var(--teal); font: 600 44px var(--serif); }
+  #post-steps li:nth-child(3) .n { background: var(--magenta); color: #fff; }
+  #post-steps li strong { display: block; font: 600 46px var(--serif); margin-bottom: 4px; }
+  #post-steps li span { font-size: 29px; color: var(--ink-2); line-height: 1.35; }
+  #post-steps .foot { position: absolute; left: 80px; right: 80px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* 7 · Private lesson */
+  #post-private { display: grid; grid-template-rows: 720px 1fr; }
+  #post-private .art { position: relative; overflow: visible; } #post-private .art img { display: block; }
+  #post-private .art img { width: 100%; height: 100%; object-fit: cover; }
+  #post-private .price-badge { position: absolute; right: 70px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-content: center; text-align: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.5); }
+  #post-private .price-badge b { font: 600 96px/1 var(--serif); }
+  #post-private .price-badge span { font-size: 26px; }
+  #post-private .txt { padding: 64px 80px; }
+  #post-private h1 { font-size: 100px; margin: 14px 0 20px; } #post-private .row { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  #post-private p { font-size: 32px; line-height: 1.42; color: var(--ink-2); max-width: 880px; }
+
+  /* 8 · Quote */
+  #post-quote .fill { object-position: 50% 50%; filter: brightness(.55); }
+  #post-quote .txt { position: absolute; inset: 0; padding: 110px 90px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+  #post-quote .q { font: italic 500 92px/1.12 var(--serif); }
+  #post-quote .q em { color: var(--aqua); font-style: italic; }
+  #post-quote .by { margin-top: 44px; font-size: 30px; color: #d6e6e2; }
+  #post-quote .logo { position: absolute; left: 90px; bottom: 70px; height: 64px; filter: invert(1); mix-blend-mode: screen; }
+  #post-quote .handle { position: absolute; right: 90px; bottom: 86px; color: #d6e6e2; }
+
+  /* Stories */
+  .story .safe-top { position: absolute; left: 80px; right: 80px; top: 170px; }
+  .story .safe-bottom { position: absolute; left: 80px; right: 80px; bottom: 230px; }
+  #story-launch .art { position: absolute; inset: 0 0 auto 0; height: 1180px; }
+  #story-launch .art img { width: 100%; height: 100%; object-fit: cover; }
+  #story-launch .art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 420px; background: linear-gradient(transparent, var(--night)); }
+  #story-launch h1 { font-size: 128px; margin: 18px 0 24px; }
+  #story-launch p { font-size: 38px; line-height: 1.4; color: #c4d6d2; margin-bottom: 40px; }
+  .chip-photo { display: inline-flex; align-items: center; gap: 18px; background: var(--white); color: var(--ink-2); padding: 14px 34px 14px 14px; border-radius: 999px; font-size: 26px; box-shadow: 0 16px 30px -12px rgba(0,0,0,.4); }
+  .chip-photo img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+  .chip-photo b { display: block; font: 600 38px var(--serif); color: var(--ink); }
+
+
+  #story-course .fill { opacity: .55; }
+  #story-course::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,28,28,.1) 10%, rgba(18,28,28,.95) 55%); }
+  #story-course .safe-bottom { z-index: 2; }
+  #story-course h1 { font-size: 128px; margin: 20px 0 30px; }
+  #story-course .when { display: grid; gap: 18px; margin-bottom: 40px; font-size: 38px; }
+  #story-course .when div { padding: 26px 30px; border: 2px solid rgba(255,255,255,.22); border-radius: 20px; }
+  #story-course .when b { color: var(--aqua); font-weight: 600; }
+
+  .link-sticker { display: inline-flex; align-items: center; gap: 14px; padding: 20px 38px; border-radius: 999px; background: var(--white); color: var(--ink); font: 600 32px var(--sans); }
+  .link-sticker::before { content: "↗"; color: var(--magenta); }
+
+  /* Facebook cover */
+  #fb-cover { display: grid; grid-template-columns: 1fr 820px; }
+  #fb-cover .txt { padding: 70px 70px 0 90px; display: flex; flex-direction: column; justify-content: center; }
+  #fb-cover h1 { font-size: 82px; margin: 14px 0 16px; }
+  #fb-cover p { font-size: 26px; color: #c4d6d2; }
+  #fb-cover .arts { display: grid; grid-template-columns: repeat(3, 1fr); }
+  #fb-cover .arts img { width: 100%; height: 624px; object-fit: cover; }
+  /* Three-offers list (post + story) */
+  .offers { display: grid; gap: 26px; }
+  .offer { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; background: var(--white); border-radius: 26px; padding: 22px; box-shadow: 0 18px 36px -24px rgba(18,28,28,.45); }
+  .offer img { width: 230px; height: 230px; object-fit: cover; border-radius: 16px; }
+  .offer div { font-size: 30px; color: var(--ink-2); line-height: 1.4; }
+  .offer .on { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--aqua-soft); color: var(--teal); font: 600 28px var(--serif); margin-bottom: 8px; }
+  .offer:nth-child(3) .on { background: var(--magenta); color: #fff; }
+  .offer strong { display: block; font: 600 54px/1.05 var(--serif); color: var(--ink); margin-bottom: 8px; }
+  .offer b { color: var(--teal); font-weight: 600; }
+  .offer i { color: var(--magenta); font-style: normal; font-weight: 500; }
+  #post-offers .head { position: absolute; left: 70px; right: 70px; top: 70px; }
+  #post-offers h1 { font-size: 100px; margin-top: 14px; }
+  #post-offers .offers { position: absolute; left: 70px; right: 70px; top: 290px; }
+  #post-offers .foot { position: absolute; left: 70px; right: 70px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+  #story-offers h1 { font-size: 118px; margin-top: 16px; }
+  #story-offers .offers { position: absolute; left: 70px; right: 70px; top: 530px; gap: 30px; } #story-offers .safe-bottom { bottom: 190px; }
+  #story-offers .offer { grid-template-columns: 280px 1fr; }
+  #story-offers .offer img { width: 280px; height: 280px; }
+  #story-offers .offer div { font-size: 33px; }
+  #story-offers .offer strong { font-size: 60px; }
+</style>
+</head>
+<body>
+
+<!-- ============ POSTS (1080 × 1350, Instagram/Facebook portrait) ============ -->
+
+<div class="wrapper" data-id="post-launch"><div class="d post dark" id="post-launch">
+  <div class="art"><img class="matted" src="../assets/art/velora.jpg" alt=""></div>
+  <div class="txt">
+    <div class="eyebrow">Erin Mills · Mississauga</div>
+    <h1>Art lessons<br><em>for adults</em></h1>
+    <p>Learn to paint with a working artist, at your home. All materials included. No experience needed.</p>
+  </div>
+  <div class="foot"><span class="pill pill-aqua">Now booking · link in bio</span><img class="logo" src="../assets/logo.png" alt=""></div>
+</div><div class="label">1 · Launch post</div></div>
+
+<div class="wrapper" data-id="post-teacher"><div class="d post paper" id="post-teacher">
+  <div class="photo"><img src="../assets/olga/olga-portrait.jpg" alt=""></div>
+  <div class="txt">
+    <div class="eyebrow">Meet your teacher</div>
+    <h1>Hi, I'm <em>Olga.</em></h1>
+    <p>Ukrainian-born painter in Mississauga. I paint big botanical canvases, and now I teach grown-ups to paint, from the first brushstroke to the first big canvas.</p>
+  </div>
+  <img class="logo" src="../assets/logo.png" alt="">
+</div><div class="label">2 · Meet the teacher</div></div>
+
+<div class="wrapper" data-id="post-hourly"><div class="d post" id="post-hourly">
+  <img class="fill" src="../assets/ig/in-the-home.jpg" alt="">
+  <div class="card">
+    <div class="eyebrow">New · at your home</div>
+    <h1>Artist by the hour</h1>
+    <div class="price">$40 <small>/ hour · 2-hour minimum</small></div>
+    <ul><li>A painting lesson</li><li>Paint side by side</li><li>Finish a piece you started</li><li>Family creative afternoon</li></ul>
+    <div class="row"><span class="pill pill-ink">Book · link in bio</span><span class="handle">@okart.gallery</span></div>
+  </div>
+</div><div class="label">3 · Artist by the hour</div></div>
+
+<div class="wrapper" data-id="post-offers"><div class="d post paper" id="post-offers">
+  <div class="head">
+    <div class="eyebrow">Art lessons for adults · Erin Mills</div>
+    <h1>3 ways to <em>paint with me</em></h1>
+  </div>
+  <div class="offers">
+    <div class="offer"><img src="../assets/ig/blue-blossoms.jpg" alt=""><div><span class="on">1</span><strong>Private lesson</strong><b>$55</b> · 90 min · at your home</div></div>
+    <div class="offer"><img src="../assets/ig/in-the-home.jpg" alt=""><div><span class="on">2</span><strong>Artist by the hour</strong><b>$40/hour</b> · at your home · 2 h minimum</div></div>
+    <div class="offer"><img src="../assets/ig/white-moth.jpg" alt=""><div><span class="on">3</span><strong>Group classes</strong><b>$240</b> · 6 weeks · max 6 · <i>from February</i></div></div>
+  </div>
+  <div class="foot"><span class="pill pill-ink">Book · link in bio</span><img class="logo" src="../assets/logo.png" alt=""></div>
+</div><div class="label">4 · 3 ways to paint with me</div></div>
+
+<div class="wrapper" data-id="post-course"><div class="d post dark" id="post-course">
+  <img class="fill" src="../assets/ig/white-moth.jpg" alt="">
+  <div class="txt">
+    <div class="eyebrow">Starts in February · 6 weeks</div>
+    <h1>Group <em>classes</em></h1>
+    <div class="when">
+      <div><b>Wednesday evenings</b> · 3 Feb – 10 Mar · 7 pm</div>
+      <div><b>Saturday mornings</b> · 6 Feb – 13 Mar · 10 am</div>
+    </div>
+    <div class="meta"><span class="pill pill-aqua">Reserve · link in bio</span><span>6 weeks · max 6 students · $240<br>Early bird $215 until 15 Jan</span></div>
+  </div>
+</div><div class="label">5 · Group classes (February)</div></div>
+
+<div class="wrapper" data-id="post-steps"><div class="d post paper" id="post-steps">
+  <div class="strip"><img src="../assets/ig/agave.jpg" alt=""></div>
+  <div class="txt">
+    <div class="eyebrow">How booking works</div>
+    <h1>Request first. <em>Pay later.</em></h1>
+    <ol>
+      <li><span class="n">1</span><div><strong>Request a time</strong><span>Pick a lesson, day and time on the website. Nothing is charged.</span></div></li>
+      <li><span class="n">2</span><div><strong>Olga confirms</strong><span>Within 24 hours, or suggests another time.</span></div></li>
+      <li><span class="n">3</span><div><strong>Pay to secure it</strong><span>Card or Interac e-Transfer, from the confirmation email.</span></div></li>
+      <li><span class="n">4</span><div><strong>Come and paint</strong><span>Every material is ready. Just bring yourself.</span></div></li>
+    </ol>
+  </div>
+  <div class="foot"><span class="handle">Link in bio · @okart.gallery</span><img class="logo" src="../assets/logo.png" alt=""></div>
+</div><div class="label">6 · How booking works</div></div>
+
+<div class="wrapper" data-id="post-private"><div class="d post paper" id="post-private">
+  <div class="art"><img src="../assets/ig/blue-blossoms.jpg" alt=""><div class="price-badge"><b>$55</b><span>90 minutes</span></div></div>
+  <div class="txt">
+    <div class="eyebrow">Private lessons</div>
+    <h1>One to one,<br><em>at your pace</em></h1>
+    <p>Oil, acrylic or drawing, at your home in Erin Mills. Start from zero or push your own work further. Pack of 4 for $200.</p>
+    <div class="row"><span class="pill pill-ink">Book · link in bio</span><span class="handle">@okart.gallery</span></div>
+  </div>
+</div><div class="label">7 · Private lessons</div></div>
+
+<div class="wrapper" data-id="post-quote"><div class="d post" id="post-quote">
+  <img class="fill" src="../assets/ig/leaves-dusk.jpg" alt="">
+  <div class="txt">
+    <div class="q">“You don't need talent to start. You need a brush, some colour, and <em>someone patient beside you.</em>”</div>
+    <div class="by">Olga Kharchuk · painter &amp; teacher</div>
+  </div>
+  <img class="logo" src="../assets/logo.png" alt="">
+  <span class="handle">@okart.gallery</span>
+</div><div class="label">8 · Quote</div></div>
+
+<!-- ============ STORIES (1080 × 1920) ============ -->
+
+<div class="wrapper" data-id="story-launch"><div class="d story dark" id="story-launch">
+  <div class="art"><img class="matted" src="../assets/art/velora.jpg" alt=""></div>
+  <div class="safe-bottom">
+    <div class="eyebrow">Erin Mills · Mississauga</div>
+    <h1>Art lessons<br><em>for adults</em></h1>
+    <p>Private lessons and Artist by the hour, at your home. No experience needed.</p>
+    <div class="chip-photo"><img src="../assets/olga/olga-avatar.jpg" alt=""><span>Your teacher<b>Olga Kharchuk</b></span></div>
+  </div>
+</div><div class="label">Story · Launch</div></div>
+
+<div class="wrapper" data-id="story-offers"><div class="d story paper" id="story-offers">
+  <div class="safe-top">
+    <div class="eyebrow">Art lessons for adults · Erin Mills</div>
+    <h1>3 ways to<br><em>paint with me</em></h1>
+  </div>
+  <div class="offers">
+    <div class="offer"><img src="../assets/ig/blue-blossoms.jpg" alt=""><div><span class="on">1</span><strong>Private lesson</strong><b>$55</b> · 90 min<br>at your home</div></div>
+    <div class="offer"><img src="../assets/ig/in-the-home.jpg" alt=""><div><span class="on">2</span><strong>Artist by the hour</strong><b>$40/hour</b> · at your home<br>2-hour minimum</div></div>
+    <div class="offer"><img src="../assets/ig/white-moth.jpg" alt=""><div><span class="on">3</span><strong>Group classes</strong><b>$240</b> · 6 weeks · max 6<br><i>starts in February</i></div></div>
+  </div>
+  <div class="safe-bottom"><span class="link-sticker">Place the link sticker here</span></div>
+</div><div class="label">Story · 3 ways to paint</div></div>
+
+<div class="wrapper" data-id="story-course"><div class="d story dark" id="story-course">
+  <img class="fill" src="../assets/ig/white-moth.jpg" alt="">
+  <div class="safe-bottom">
+    <div class="eyebrow">Starts in February</div>
+    <h1>Group <em>classes</em></h1>
+    <div class="when">
+      <div><b>Wednesdays</b> · from 3 Feb · 7 pm</div>
+      <div><b>Saturdays</b> · from 6 Feb · 10 am</div>
+      <div>6 weeks · max 6 · <b>early bird $215</b></div>
+    </div>
+    <span class="link-sticker">Place the link sticker here</span>
+  </div>
+</div><div class="label">Story · Group classes</div></div>
+
+<!-- ============ FACEBOOK COVER (1640 × 624) ============ -->
+
+<div class="wrapper" data-id="fb-cover"><div class="d cover dark" id="fb-cover">
+  <div class="txt">
+    <div class="eyebrow">Erin Mills · Mississauga</div>
+    <h1>Art lessons<br><em>for adults</em></h1>
+    <p>Private lessons · Artist by the hour · Group classes (Feb)</p>
+  </div>
+  <div class="arts"><div><img class="matted" src="../assets/art/silent-serenade.jpg" alt=""></div><div><img class="matted" src="../assets/art/velora.jpg" alt=""></div><div><img src="../assets/ig/white-moth.jpg" alt=""></div></div>
+</div><div class="label">Facebook cover</div></div>
+
+<script>
+  var d = new URLSearchParams(location.search).get("d");
+  if (d) {
+    document.body.className = "single";
+    var w = document.querySelector('.wrapper[data-id="' + d + '"]');
+    if (w) w.classList.add("on");
+  } else {
+    document.body.className = "board";
+    document.querySelectorAll(".wrapper").forEach(function (w) {
+      var el = w.querySelector(".d"), f = document.createElement("div");
+      f.className = "frame";
+      f.style.width = el.offsetWidth * .32 + "px"; f.style.height = el.offsetHeight * .32 + "px";
+      el.parentNode.insertBefore(f, el); f.appendChild(el);
+    });
+  }
+</script>
+</body>
+</html>

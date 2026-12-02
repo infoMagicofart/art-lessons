@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio Desk · OKart</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f7f3ec; --white:#fffdf9; --ink:#162322; --ink-2:#4a5755; --teal:#1d6b64; --aqua:#5cc6b4; --aqua-soft:#d6efe9; --magenta:#b8325f; --line:rgba(22,35,34,.14); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 "Jost", system-ui, sans-serif; }
+    .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px; }
+    h1 { font: 600 2.4rem/1.1 "Cormorant", Georgia, serif; margin: 0 0 4px; }
+    h2 { font: 600 1.5rem "Cormorant", Georgia, serif; margin: 0 0 14px; }
+    .sub { color: var(--ink-2); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    label { display: block; font-size: .82rem; font-weight: 500; color: var(--ink-2); margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; color: var(--ink); }
+    textarea { resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font: 500 .95rem "Jost", sans-serif; cursor: pointer; }
+    .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tab[data-mode="confirm"][aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
+    .tab[data-mode="decline"][aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font: 500 .95rem "Jost", sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    #out { min-height: 380px; font-size: .92rem; line-height: 1.55; }
+    .warn { background: #fff4d6; border: 1px solid #e8cf82; padding: 10px 14px; border-radius: 8px; font-size: .9rem; margin: 0 0 18px; }
+    .hint { font-size: .82rem; color: var(--ink-2); margin: 6px 0 0; }
+    .ok { color: var(--teal); font-weight: 500; font-size: .9rem; margin-left: 6px; align-self: center; }
+    .alt-only { display: none; }
+    body.mode-suggest .alt-only { display: block; }
+    @media (max-width: 820px) { .grid, .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Studio desk</h1>
+    <p class="sub">Your private page for answering booking requests. Paste a request, check the details, choose an answer and send the email it writes for you. Nothing here is saved or sent anywhere by itself.</p>
+    <div id="setupWarn"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1 · The request</h2>
+        <label for="paste">Paste the request email here (optional: it fills the fields for you)</label>
+        <textarea id="paste" rows="5" placeholder="Booking request OK-1203-ABCD&#10;&#10;Lesson: Private lesson (90 min)&#10;Date: …"></textarea>
+
+        <div class="row">
+          <div><label for="ref">Reference</label><input id="ref"></div>
+          <div><label for="lesson">Lesson</label><select id="lesson"></select></div>
+          <div><label for="cname">Client name</label><input id="cname"></div>
+          <div><label for="cemail">Client email</label><input id="cemail" type="email"></div>
+          <div><label for="when">Date &amp; time</label><input id="when" placeholder="Saturday, January 16, 2027 at 10:00 am"></div>
+          <div><label for="where">Where</label><input id="where"></div>
+          <div><label for="people">People (or hours)</label><input id="people" type="number" min="1" value="1"></div>
+          <div><label for="total">Total (CAD)</label><input id="total" type="number" min="0" step="1"></div>
+        </div>
+        <label for="pay">Payment link (from config.js; you can override it)</label>
+        <input id="pay" placeholder="https://buy.stripe.com/…">
+        <p class="hint">For per-person lessons, the client sets the quantity on the Stripe page. Remind them how many in the email (it's done automatically).</p>
+      </section>
+
+      <section class="card">
+        <h2>2 · Your answer</h2>
+        <div class="tabs" role="group" aria-label="Answer type">
+          <button type="button" class="tab" data-mode="confirm" aria-pressed="true">Confirm + payment</button>
+          <button type="button" class="tab" data-mode="suggest" aria-pressed="false">Suggest another time</button>
+          <button type="button" class="tab" data-mode="decline" aria-pressed="false">Decline</button>
+          <button type="button" class="tab" data-mode="paid" aria-pressed="false">Payment received</button>
+        </div>
+        <div class="alt-only"><label for="alts">Times you can offer (one per line)</label><textarea id="alts" rows="3" placeholder="Thursday, Jan 14 at 6:30 pm&#10;Saturday, Jan 16 at 2:00 pm"></textarea></div>
+        <label for="subj">Subject</label>
+        <input id="subj">
+        <label for="out">Email</label>
+        <textarea id="out"></textarea>
+        <div class="btns">
+          <a class="btn" id="mail" href="#">Open in my email</a>
+          <button type="button" class="btn ghost" id="copy">Copy text</button>
+          <span class="ok" id="copied" hidden>Copied ✓</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    var S = window.STUDIO, $ = function (s) { return document.querySelector(s); };
+    var mode = "confirm";
+    var fields = ["ref", "lesson", "cname", "cemail", "when", "where", "people", "total", "pay", "alts"];
+
+    var missing = [];
+    if (!S.formEndpoint) missing.push("<b>formEndpoint</b> (requests currently arrive as normal emails from clients)");
+    if (!S.lessons.some(function (l) { return l.payLink; })) missing.push("<b>payLink</b> for each lesson (Stripe Payment Links)");
+    if (!S.email) missing.push("<b>email</b>");
+    if (missing.length) $("#setupWarn").innerHTML = '<p class="warn">Still to set up in <code>config.js</code>: ' + missing.join(", ") + ". Until then, paste the payment link by hand.</p>";
+
+    $("#lesson").innerHTML = S.lessons.map(function (l) { return '<option value="' + l.id + '">' + l.name + "</option>"; }).join("");
+    function L() { return S.lessons.filter(function (l) { return l.id === $("#lesson").value; })[0]; }
+    function syncLesson() {
+      var l = L();
+      $("#pay").value = l.payLink || "";
+      if (l.id !== "gift") $("#total").value = (l.perPerson || l.perHour) ? l.price * (+$("#people").value || 1) : l.price;
+    }
+    $("#lesson").addEventListener("change", function () { syncLesson(); render(); });
+    $("#people").addEventListener("input", function () { if (L().perPerson || L().perHour) $("#total").value = L().price * (+this.value || 1); render(); });
+
+    /* parse "Key: value" lines from a request email */
+    $("#paste").addEventListener("input", function () {
+      var t = this.value, get = function (k) { var m = t.match(new RegExp("^" + k + "(?:[ \\t]*:[ \\t]*|[ \\t]*\\n[ \\t]*)(\\S.*)$", "mi")); return m ? m[1].trim() : ""; };
+      var ref = t.match(/OK-\d{4}-[A-Z0-9]{4}/); if (ref) $("#ref").value = ref[0];
+      var lesson = get("Lesson");
+      S.lessons.forEach(function (l) { if (lesson.indexOf(l.name) === 0) { $("#lesson").value = l.id; syncLesson(); } });
+      if (get("Name")) $("#cname").value = get("Name");
+      if (get("Email")) $("#cemail").value = get("Email");
+      var when = get("Date") ? get("Date") + " at " + get("Time") : get("Course") ? get("Course") + " (first class " + get("First class") + ")" : get("Certificate for") ? "Gift certificate for " + get("Recipient") + ": " + get("Certificate for") : "";
+      if (when) $("#when").value = when;
+      $("#where").value = get("Where");
+      var ppl = get("People") || get("Guests") || get("Hours"); if (ppl) $("#people").value = ppl;
+      var tot = get("Total \\(pay after confirmation\\)").match(/\$([\d,]+)/); if (tot) $("#total").value = tot[1].replace(/,/g, "");
+      render();
+    });
+
+    function first(n) { return (n || "").trim().split(/\s+/)[0] || "there"; }
+    function v(id) { return $("#" + id).value.trim(); }
+
+    function render() {
+      var l = L(), name = first(v("cname")), ref = v("ref") || "your booking", total = v("total"), ppl = +v("people") || 1;
+      var gift = l.id === "gift";
+      var details = "  Lesson: " + l.name + " (" + l.duration + ")\n" +
+        (v("when") ? "  " + (gift ? "Details" : "When") + ": " + v("when") + "\n" : "") +
+        (v("where") ? "  Where: " + v("where") + "\n" : "") +
+        (l.perPerson ? "  People: " + ppl + "\n" : "") +
+        (l.perHour ? "  Hours: " + ppl + "\n" : "") +
+        (total ? "  Total: $" + total + " CAD\n" : "") +
+        "  Reference: " + ref + "\n";
+      var pay = "";
+      if (v("pay")) pay += "  • Card, Apple Pay or Google Pay: " + v("pay") + ((l.perPerson || l.perHour) && ppl > 1 ? "\n    (please set the quantity to " + ppl + ")" : "") + "\n";
+      if (S.interacEmail) pay += "  • Interac e-Transfer to " + S.interacEmail + " (message: " + ref + ")\n";
+      if (!pay) pay = "  • [PASTE PAYMENT LINK HERE]\n";
+      var sign = "\nWarmly,\nOlga Kharchuk\n" + S.name + " · art lessons for adults" + (S.phone ? "\n" + S.phone : "") + "\n" + S.instagram;
+      var subj, body;
+
+      if (mode === "confirm") {
+        subj = (gift ? "Your gift certificate" : "Confirmed: " + l.name) + " (" + ref + ")";
+        body = "Hi " + name + ",\n\nThank you for " + (gift ? "choosing a painting lesson as a gift!" : "booking with me! I'm happy to confirm:") + "\n\n" + details +
+          "\nTo secure " + (gift ? "the certificate" : "your spot") + ", please pay within 24 hours:\n" + pay +
+          (gift ? "\nAs soon as payment arrives I'll email you a printable certificate (valid 12 months).\n"
+                : "\nOnce payment arrives you're all set. I'll send a short reminder the day before. All materials are included; just wear clothes you don't mind getting a little colourful.\n" +
+                  "\nPolicy: free reschedule up to 24 h before; full refund if you cancel 48 h or more before. Details: " + S.policyUrl + "\n");
+      } else if (mode === "suggest") {
+        var alts = v("alts").split("\n").filter(Boolean).map(function (a) { return "  • " + a; }).join("\n") || "  • [ADD TIMES]";
+        subj = "Your lesson request (" + ref + "): a different time?";
+        body = "Hi " + name + ",\n\nThank you for your booking request (" + l.name + (v("when") ? ", " + v("when") : "") + "). Unfortunately that time is no longer available. Could one of these work for you instead?\n\n" + alts +
+          "\n\nJust reply with the one you prefer and I'll send your confirmation and payment link right away.\n";
+      } else if (mode === "decline") {
+        subj = "Your lesson request (" + ref + ")";
+        body = "Hi " + name + ",\n\nThank you so much for your interest in painting lessons. Unfortunately I'm not able to take this booking" + (v("when") ? " for " + v("when") : "") + ". Nothing has been charged.\n\n" +
+          "I'd love to paint with you another time. New dates open regularly at " + (S.policyUrl.split("#")[0]) + ", or follow " + S.instagram + " for announcements.\n";
+      } else {
+        subj = "Payment received: see you soon! (" + ref + ")";
+        body = "Hi " + name + ",\n\nThank you, your payment" + (total ? " of $" + total + " CAD" : "") + " has arrived and " + (gift ? "your gift certificate is attached." : "your place is reserved.") + "\n\n" + details +
+          (gift ? "" : "\nI'll send a reminder the day before. If anything changes, just reply to this email.\n");
+      }
+      $("#subj").value = subj;
+      $("#out").value = body + sign;
+      updateMail();
+    }
+    function updateMail() {
+      $("#mail").href = "mailto:" + encodeURIComponent(v("cemail")) + "?subject=" + encodeURIComponent($("#subj").value) + "&body=" + encodeURIComponent($("#out").value);
+    }
+
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        mode = t.dataset.mode;
+        document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); });
+        document.body.className = "mode-" + mode;
+        render();
+      });
+    });
+    fields.forEach(function (id) { $("#" + id).addEventListener("input", render); });
+    $("#subj").addEventListener("input", updateMail);
+    $("#out").addEventListener("input", updateMail);
+    $("#copy").addEventListener("click", function () {
+      var txt = "Subject: " + $("#subj").value + "\n\n" + $("#out").value;
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(function () { $("#out").select(); document.execCommand("copy"); })
+        .then(function () { $("#copied").hidden = false; setTimeout(function () { $("#copied").hidden = true; }, 1800); });
+    });
+
+    syncLesson();
+    render();
+  })();
+  </script>
+</body>
+</html>

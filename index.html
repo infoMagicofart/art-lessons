@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Lessons for Adults in Erin Mills, Mississauga | OKart Studio · Olga Kharchuk</title>
+  <meta name="description" content="Painting and drawing lessons for adults with artist Olga Kharchuk. Private lessons, small groups, a 6-week beginner course and an artist-by-the-hour home service in Erin Mills, Churchill Meadows and Central Erin Mills, Mississauga.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#top" aria-label="OKart Studio, home">
+        <img src="assets/logo.png" alt="" width="100" height="54">
+        <span>Art lessons</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <!-- <a href="#lessons">Lessons</a> -->
+        <!-- <a href="#how">How booking works</a> -->
+        <a href="#about">About Olga</a>
+        <a href="#work">Work</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-small" href="#book">Book a lesson</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Art lessons for adults · Erin Mills, Mississauga</p>
+          <h1>Learn to paint with a <em>working artist.</em></h1>
+          <p class="lead">Private and small-group painting lessons for grown-ups, from your very first brushstroke to your first big canvas. Patient, personal, and close to home. All materials included.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#book">Request a lesson</a>
+            <a class="btn btn-ghost" href="#work">See my work</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>No experience</strong> needed</li>
+            <li><strong>At your home</strong> in Erin Mills</li>
+            <li><strong>Pay only</strong> after Olga confirms</li>
+          </ul>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/art/velora.jpg" alt="Velora: a large painting of a eucalyptus flower bud with magenta stamens among turquoise leaves" width="600" height="749">
+          <figcaption><em>Velora</em>, acrylic on canvas, 160 × 120 cm, by Olga</figcaption>
+          <a class="teacher-chip" href="#about">
+            <img src="assets/olga/olga-avatar.jpg?v=2" alt="" width="64" height="64">
+            <span><small>Your teacher</small><strong>Olga Kharchuk</strong>Painter · Mississauga</span>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <!-- AREA STRIP -->
+    <section class="area" aria-label="Where lessons happen">
+      <div class="wrap area-row">
+        <span class="area-k">Lessons in</span>
+        <span>Erin Mills</span><span>Central Erin Mills</span><span>Churchill Meadows</span><span>Streetsville</span><span>Erin Mills Pkwy · Eglinton · Winston Churchill · Dundas</span>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Who it's for</p>
+          <h2>Wherever you're starting from</h2>
+        </div>
+        <div class="who-grid">
+          <article class="who">
+            <span class="who-n">01</span>
+            <h3>"I've always wanted to paint"</h3>
+            <p>You've never held a real brush, or not since school. We start with simple, satisfying exercises and you'll finish your first painting in the first lesson.</p>
+          </article>
+          <article class="who">
+            <span class="who-n">02</span>
+            <h3>"I paint, but I'm stuck"</h3>
+            <p>Muddy colours, flat pictures, unfinished canvases. Get honest feedback and the techniques that make work come alive: layering, light and edges.</p>
+          </article>
+          <article class="who">
+            <span class="who-n">03</span>
+            <h3>"I want something for me"</h3>
+            <p>A calm, screen-free couple of hours each week where you make something with your hands. Lots of students come for this alone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="section section-tint" id="lessons" hidden><!-- hidden for now: remove "hidden" to show it again -->
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Lessons &amp; prices</p>
+          <h2>Choose how you'd like to learn</h2>
+          <p class="section-sub">All prices in CAD and include every material you'll use: paints, brushes, canvas and apron.</p>
+        </div>
+        <div class="notice" role="note">
+          <p><strong>Now booking:</strong> private lessons and Artist by the hour. <strong>Group classes start in February 2027.</strong> They're not running yet, but you can reserve a place now.</p>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"><!-- filled from config.js --></div>
+      </div>
+    </section>
+
+    <!-- HOW BOOKING WORKS -->
+    <section class="section" id="how" hidden><!-- hidden for now: remove "hidden" to show it again -->
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How booking works</p>
+          <h2>Request first. Pay once it's confirmed.</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><h3>Request a time</h3><p>Pick a lesson, a day and a time below. Nothing is charged.</p></li>
+          <li><span class="step-n">2</span><h3>Olga confirms</h3><p>Usually within a few hours, always within 24. If the time doesn't work, she'll suggest another.</p></li>
+          <li><span class="step-n">3</span><h3>Pay to secure it</h3><p>The confirmation email has a secure card payment link (Interac e-Transfer also welcome). Pay within 24 h to hold your spot.</p></li>
+          <li><span class="step-n">4</span><h3>Come and paint</h3><p>Just bring clothes you don't mind getting a little colourful. Everything else is ready.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="section section-dark" id="book">
+      <div class="wrap book-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Book a lesson</p>
+          <h2>Request your lesson</h2>
+          <p class="section-sub">Takes about a minute. You'll pay only after Olga confirms.</p>
+        </div>
+
+        <form class="booker" id="booker" novalidate>
+          <ol class="booker-progress" aria-label="Booking steps">
+            <li class="is-on" data-p="1">Lesson</li>
+            <li data-p="2">Date &amp; time</li>
+            <li data-p="3">Your details</li>
+            <li data-p="4">Review</li>
+          </ol>
+
+          <!-- STEP 1 -->
+          <fieldset class="bstep is-on" data-step="1">
+            <legend>Which lesson would you like?</legend>
+            <div class="pick-grid" id="pickLesson"></div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="bstep" data-step="2">
+            <legend id="step2Legend">When would you like to come?</legend>
+
+            <div class="field" id="locField">
+              <span class="label">Where</span>
+              <div class="chips" id="pickLocation"></div>
+            </div>
+
+            <div class="field" id="peopleField">
+              <label class="label" for="people">How many people?</label>
+              <div class="stepper">
+                <button type="button" data-d="-1" aria-label="Fewer people">−</button>
+                <input id="people" name="people" type="number" inputmode="numeric" value="1" min="1" max="12">
+                <button type="button" data-d="1" aria-label="More people">+</button>
+              </div>
+            </div>
+
+            <div class="field" id="courseField">
+              <span class="label">Which course?</span>
+              <div class="chips chips-col" id="pickCourse"></div>
+            </div>
+
+            <div class="field" id="dateField">
+              <span class="label">Day</span>
+              <div class="days" id="pickDay" role="listbox" aria-label="Available days"></div>
+            </div>
+
+            <div class="field" id="timeField">
+              <span class="label">Start time</span>
+              <div class="chips" id="pickTime"></div>
+              <p class="hint" id="timeHint">Choose a day to see times.</p>
+            </div>
+
+            <div class="field" id="giftField">
+              <label class="label" for="giftFor">What should the certificate be for?</label>
+              <select id="giftFor" name="giftFor">
+                <option value="1 private lesson · $55">1 private lesson · $55</option>
+                <option value="4 private lessons · $200">4 private lessons · $200</option>
+                <option value="6-week course · $240">6-week course · $240</option>
+                <option value="2 group classes · $90">2 group classes · $90</option>
+                <option value="Custom amount">Custom amount (tell me below)</option>
+              </select>
+              <label class="label" for="giftTo">Recipient's name</label>
+              <input id="giftTo" name="giftTo" type="text" autocomplete="off">
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="bstep" data-step="3">
+            <legend>A little about you</legend>
+            <div class="two">
+              <div class="field"><label class="label" for="name">Full name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label class="label" for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label class="label" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field" id="addrField"><label class="label" for="area">Neighbourhood or nearest intersection</label><input id="area" name="area" type="text" placeholder="e.g. Erin Mills Pkwy &amp; Eglinton"></div>
+            </div>
+            <div class="field" id="levelField">
+              <span class="label">Your experience</span>
+              <div class="chips" id="pickLevel">
+                <button type="button" class="chip" data-v="Complete beginner">Complete beginner</button>
+                <button type="button" class="chip" data-v="Some experience">Some experience</button>
+                <button type="button" class="chip" data-v="I paint regularly">I paint regularly</button>
+              </div>
+            </div>
+            <div class="field"><label class="label" for="notes">Anything you'd like to paint or learn? Questions?</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="bstep" data-step="4">
+            <legend>Check your request</legend>
+            <dl class="summary" id="summary"></dl>
+            <p class="note">You're sending a <strong>request</strong>, not paying. Olga will email you to confirm, with a secure payment link. Your spot is held once paid. By booking you agree to the <a href="#faq">cancellation policy</a>.</p>
+          </fieldset>
+
+          <p class="booker-err" id="bookErr" role="alert"></p>
+
+          <div class="booker-nav">
+            <button type="button" class="btn btn-ghost-light" id="back" hidden>Back</button>
+            <button type="button" class="btn btn-light" id="next">Continue</button>
+            <button type="submit" class="btn btn-light" id="send" hidden>Send request</button>
+          </div>
+
+          <!-- DONE -->
+          <div class="booker-done" id="done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Request sent, thank you!</h3>
+            <p id="doneText">Olga will reply by email within 24 hours to confirm your lesson and send the payment link.</p>
+            <p class="ref">Your reference: <strong id="doneRef"></strong></p>
+            <button type="button" class="btn btn-ghost-light" id="again">Make another request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <figure class="about-art">
+          <img src="assets/olga/olga-hanging-painting.jpg" alt="Olga Kharchuk holding up a tall canvas of dark teal monstera leaves, taller than she is" width="1261" height="1400" loading="lazy">
+          <figcaption>Hanging one of my big monstera canvases</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow">Your teacher</p>
+          <h2>Enjoy learning art in the comfort of your own home</h2>
+          <p class="about-lead">Hello! I'm Olga, a painter, graphic designer and art tutor offering personalized, private art lessons in Erin Mills and surrounding Mississauga neighbourhoods.</p>
+          <p>I paint large botanical canvases in oil and acrylic: tropical leaves, flowers and the small creatures hiding in them, with lots of layered colour and bold brushwork. My graphic design background is the foundation of every painting: composition, colour and strong shapes come first, and I teach those same foundations in every lesson.</p>
+          <p>I teach the way I wish I'd been taught: no rules for the sake of rules, lots of encouragement, and real techniques you can see working on your own canvas the same day. Whether you want to relax or seriously improve, I'll meet you where you are.</p>
+          <div class="about-cols">
+            <div>
+              <h3>What I teach</h3>
+              <p class="about-for">For adults and beginners</p>
+              <ul class="about-list">
+                <li>Drawing from scratch</li>
+                <li>Painting for enjoyment</li>
+                <li>Acrylic and oil techniques</li>
+                <li>Colour theory</li>
+                <li>Creative exploration</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Why choose private lessons?</h3>
+              <p class="about-for">At your home, at your pace</p>
+              <ul class="about-list">
+                <li>Individual attention and personalized instruction</li>
+                <li>Lessons adapted to your age and experience</li>
+                <li>Flexible hourly bookings</li>
+                <li>Convenient lessons at your home</li>
+                <li>A relaxed and encouraging learning environment</li>
+              </ul>
+            </div>
+          </div>
+          <p class="about-links"><a href="https://okart.gallery/" target="_blank" rel="noopener">See my gallery →</a> <a href="https://www.instagram.com/okart.gallery/" target="_blank" rel="noopener">@okart.gallery on Instagram →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section section-tint" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Olga's work</p>
+          <h2>The kind of painting you'll learn from</h2>
+        </div>
+        <div class="work-grid">
+          <figure class="work"><img src="assets/art/tranquility.jpg" alt="Tranquility: a pale blue bird of paradise flower against tall green leaves" width="600" height="749" loading="lazy"><figcaption><strong>Tranquility</strong> · acrylic · 160 × 120 cm</figcaption></figure>
+          <figure class="work"><img src="assets/art/petals-of-grace.jpg" alt="Petals of Grace: a pink protea flower among green leaves" width="600" height="749" loading="lazy"><figcaption><strong>Petals of Grace</strong> · acrylic · 160 × 120 cm</figcaption></figure>
+          <figure class="work"><img class="framed" src="assets/art/agave-leaves.jpg" alt="Close-up painting of long agave leaves in deep teal, emerald and bright lime green against a dark background" width="1105" height="1400" loading="lazy"><figcaption><strong>Agave</strong> · acrylic · 160 × 120 cm</figcaption></figure>
+        </div>
+        <p class="work-more"><a class="btn btn-ghost" href="https://www.instagram.com/okart.gallery/" target="_blank" rel="noopener">See more on Instagram</a></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know</h2>
+        </div>
+        <div class="faq">
+          <details open><summary>I've never painted. Is that really okay?</summary><p>Yes, most of my students are beginners. You'll finish something in your first lesson, and we'll build skills step by step from there.</p></details>
+          <details><summary>What do I need to bring?</summary><p>Nothing. Paints, brushes, canvas, palette and apron are all included. Wear clothes you don't mind getting a little paint on.</p></details>
+          <details><summary>Where do lessons happen?</summary><p>Private lessons and Artist by the hour happen at your home in the Erin Mills area (Erin Mills, Central Erin Mills, Churchill Meadows, Streetsville). Group classes start in February 2027 at a studio space in Erin Mills; the address comes with your confirmation. Outside the area there's a $10 travel fee.</p></details>
+          <details><summary>What is "Artist by the hour"?</summary><p>You book Olga for a block of time at your home (2 hours minimum, $40 an hour) and decide together how to use it: a lesson, painting side by side, finishing a piece you've started, planning artwork for a room, or a creative afternoon with family. Materials are included.</p></details>
+          <details><summary>Are group classes running now?</summary><p>Not yet. Group classes start in February 2027: 6 weekly classes of 2 hours, max 6 students, on Wednesday evenings or Saturday mornings. You can reserve a February place now; you'll pay only after Olga confirms. Until then, private lessons and Artist by the hour are available.</p></details>
+          <details><summary>When and how do I pay?</summary><p>Only after Olga confirms your lesson. The confirmation email includes a secure card payment link (Visa, Mastercard, Apple Pay, Google Pay) and Interac e-Transfer details. Please pay within 24 hours so the spot is held for you.</p></details>
+          <details><summary>What if I need to cancel or reschedule?</summary><p>Reschedule for free up to 24 hours before. Cancel 48 hours or more before for a full refund. Within 24 hours the lesson counts as used, but everyone gets one courtesy reschedule. If Olga ever has to cancel, you get a full refund or a new time of your choice.</p></details>
+          <details><summary>How old do I need to be?</summary><p>Lessons are for adults 18+. For Artist by the hour visits, teens are welcome to join when a parent is taking part.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta-row">
+        <h2>Your first painting is closer than you think.</h2>
+        <a class="btn btn-light" href="#book">Request a lesson</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <div>
+        <img src="assets/logo.png" alt="OKart" width="90" height="49" class="foot-logo">
+        <p>Art lessons for adults by Olga Kharchuk<br>Erin Mills · Mississauga, Ontario</p>
+      </div>
+      <div class="foot-links" id="footContact">
+        <a href="https://www.instagram.com/okart.gallery/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://okart.gallery/" target="_blank" rel="noopener">Gallery</a>
+      </div>
+      <p class="foot-small">© <span id="yr">2026</span> Olga Kharchuk. Artwork shown is the artist's own.</p>
+    </div>
+  </footer>
+
+  <script src="config.js?v=7"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>

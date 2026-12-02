@@ -112,7 +112,7 @@
 
     /* parse "Key: value" lines from a request email */
     $("#paste").addEventListener("input", function () {
-      var t = this.value, get = function (k) { var m = t.match(new RegExp("^" + k + "(?:[ \\t]*:[ \\t]*|[ \\t]*\\n[ \\t]*)(\\S.*)$", "mi")); return m ? m[1].trim() : ""; };
+      var t = this.value, get = function (k) { var m = t.match(new RegExp("^" + k + "(?:[ \\t]*:[ \\t]*|[ \\t]*\\n[ \\t]*|\\t+)(\\S.*)$", "mi")); return m ? m[1].trim() : ""; };
       var ref = t.match(/OK-\d{4}-[A-Z0-9]{4}/); if (ref) $("#ref").value = ref[0];
       var lesson = get("Lesson");
       S.lessons.forEach(function (l) { if (lesson.indexOf(l.name) === 0) { $("#lesson").value = l.id; syncLesson(); } });

@@ -7,15 +7,18 @@ window.STUDIO = {
   name: "OKart Studio",
   owner: "Olga Kharchuk",
 
-  // TODO: your real contact details (shown on the site and used for email requests)
-  email: "",          // e.g. "lessons@okart.gallery"
+  // TODO: your real contact details. Booking requests are sent to this email.
+  email: "olga.kharchuk@gmail.com",
   phone: "",          // e.g. "(647) 555-0100", leave empty to hide
   instagram: "https://www.instagram.com/okart.gallery/",
   gallery: "https://okart.gallery/",
 
-  // TODO: Formspree form address, e.g. "https://formspree.io/f/abcd1234".
+  // How booking requests reach you.
+  //   "formsubmit" = sent automatically to the email above, through FormSubmit.co (free, no account).
+  //                  The first request sends you an "Activate" email: click it once, and you are set.
+  //   A Formspree address such as "https://formspree.io/f/abcd1234" also works.
   // Empty = the site opens the visitor's email app with the request filled in.
-  formEndpoint: "",
+  formEndpoint: "formsubmit",
 
   // TODO (optional): email that receives Interac e-Transfers. Empty = card link only.
   interacEmail: "",

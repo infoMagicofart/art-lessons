@@ -316,17 +316,29 @@
     var text = "Booking request " + ref + "\n\n" + r.map(function (x) { return x[0] + ": " + x[1]; }).join("\n");
     var subject = "Lesson request " + ref + ": " + state.lesson.name + " (" + $("#name").value.trim() + ")";
 
-    if (!S.formEndpoint) {
+    var endpoint = S.formEndpoint === "formsubmit"
+      ? (S.email ? "https://formsubmit.co/ajax/" + S.email.trim() : "")
+      : S.formEndpoint;
+
+    if (!endpoint) {
       window.location.href = "mailto:" + encodeURIComponent(S.email || "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       finish(ref, true);
       return;
     }
 
-    var payload = { _subject: subject, _replyto: $("#email").value.trim(), reference: ref, lessonId: state.lesson.id };
+    var payload = { _subject: subject, _replyto: $("#email").value.trim(), _template: "table", reference: ref, lessonId: state.lesson.id };
     r.forEach(function (x) { payload[x[0]] = x[1]; });
     var btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
-    fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
-      .then(function (res) { if (!res.ok) throw new Error(res.status); finish(ref, false); })
+    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (data) {
+        // FormSubmit answers 200 with success:"false" until the form is activated
+        if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "not sent");
+        finish(ref, false);
+      })
       .catch(function () {
         err("Sorry, the request didn't go through. Please try again" + (S.email ? ", or email " + S.email : "") + ".");
       })

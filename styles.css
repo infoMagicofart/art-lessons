@@ -158,7 +158,7 @@ p { margin: 0 0 1em; }
 .booker .is-bad { border-color: #ff8fa8 !important; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 
-.pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .pick { text-align: left; padding: 16px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #e9f2f0; cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
 .pick:hover { border-color: rgba(92,198,180,.6); }
 .pick[aria-pressed="true"] { border-color: var(--aqua); background: rgba(92,198,180,.12); }

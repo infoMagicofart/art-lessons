@@ -171,6 +171,72 @@
   #story-offers .offer img { width: 280px; height: 280px; }
   #story-offers .offer div { font-size: 33px; }
   #story-offers .offer strong { font-size: 60px; }
+  /* Marketplace (1080 × 1080) */
+  .square { width: 1080px; height: 1080px; }
+  #mp-cover .art { position: absolute; inset: 0; }
+  #mp-cover .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  #mp-cover .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,28,28,.05) 25%, rgba(18,28,28,.92) 72%); }
+  #mp-cover .txt { position: absolute; left: 76px; right: 76px; bottom: 76px; }
+  #mp-cover h1 { font-size: 104px; margin: 16px 0 26px; }
+  #mp-cover .row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  #mp-cover .price { font: 600 92px/1 var(--serif); color: #fff; }
+  #mp-cover .price small { font: 500 32px var(--sans); color: #c4d6d2; margin-left: 8px; }
+  #mp-cover .chip { position: absolute; top: 64px; left: 76px; display: flex; align-items: center; gap: 18px; background: var(--white); color: var(--ink-2); border-radius: 999px; padding: 12px 34px 12px 12px; font: 500 24px/1.2 var(--sans); }
+  #mp-cover .chip img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
+  #mp-cover .chip b { display: block; font: 600 36px var(--serif); color: var(--ink); }
+  #mp-teacher > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 35%; }
+  #mp-teacher .card { position: absolute; left: 60px; right: 60px; bottom: 60px; background: var(--white); border-radius: 28px; padding: 44px 52px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  #mp-teacher h2 { font-size: 72px; margin: 12px 0 14px; }
+  #mp-teacher p { font-size: 30px; line-height: 1.4; color: var(--ink-2); }
+  #mp-details { padding: 76px; }
+  #mp-details h1 { font-size: 100px; margin: 16px 0 44px; }
+  #mp-details .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  #mp-details .box { background: var(--white); border-radius: 26px; padding: 44px 42px; box-shadow: 0 18px 36px -24px rgba(18,28,28,.45); }
+  #mp-details .box h3 { font: 600 46px/1.05 var(--serif); margin-bottom: 6px; }
+  #mp-details .box .big { font: 600 64px/1.1 var(--serif); color: var(--teal); }
+  #mp-details .box .soon { font: 600 30px var(--sans); color: var(--magenta); margin: 10px 0 6px; }
+  #mp-details .box p { font-size: 30px; line-height: 1.45; color: var(--ink-2); }
+  #mp-details ul { list-style: none; margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; font-size: 33px; color: var(--ink-2); }
+  #mp-details li::before { content: "✓ "; color: var(--teal); font-weight: 600; }
+  #mp-details .foot { position: absolute; left: 76px; right: 76px; bottom: 60px; display: flex; justify-content: space-between; align-items: center; }
+  /* Flyer collage (1080 × 1350) */
+  #flyer { background: var(--paper); }
+  #flyer .hero-photo { position: absolute; left: 0; top: 0; width: 430px; height: 650px; border-bottom-right-radius: 40px; overflow: hidden; }
+  #flyer .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 22% 40%; }
+  #flyer .badge { position: absolute; left: 238px; top: 470px; width: 210px; height: 210px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; text-align: center; font: italic 600 40px/1.02 var(--serif); transform: rotate(-10deg); box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); border: 6px solid var(--paper); }
+  #flyer .head { position: absolute; left: 470px; right: 50px; top: 56px; }
+  #flyer .head .pre { font: 600 112px/0.9 var(--serif); letter-spacing: .04em; color: var(--ink); }
+  #flyer .head .big { font: italic 600 116px/1 var(--serif); color: var(--teal); margin: 4px 0 0 -4px; }
+  #flyer .band { display: inline-block; margin-top: 22px; background: var(--aqua-soft); color: var(--ink); padding: 14px 28px; font: 600 24px var(--sans); letter-spacing: .2em; text-transform: uppercase; border-radius: 40px 10px 36px 12px; transform: rotate(-1.5deg); }
+  #flyer .icons { position: absolute; left: 470px; right: 50px; top: 410px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  #flyer .icon { display: flex; align-items: center; gap: 16px; font: 600 22px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  #flyer .icon svg { flex: none; width: 62px; height: 62px; padding: 12px; border-radius: 50%; background: var(--white); color: var(--teal); box-shadow: 0 8px 18px -12px rgba(18,28,28,.5); }
+  #flyer .by { position: absolute; left: 540px; right: 50px; top: 580px; font: italic 500 30px/1.3 var(--serif); color: var(--ink-2); }
+  #flyer .by b { font-style: normal; font-weight: 600; color: var(--ink); }
+  #flyer .boxes { position: absolute; left: 40px; right: 40px; top: 690px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  #flyer .box { background: var(--white); border-radius: 24px; padding: 26px 30px 24px; box-shadow: 0 18px 36px -24px rgba(18,28,28,.45); }
+  #flyer .box h3 { display: inline-block; font: 600 40px/1 var(--serif); background: var(--aqua-soft); padding: 8px 20px; border-radius: 30px 8px 28px 10px; margin-bottom: 8px; }
+  #flyer .box.g h3 { background: #f6dbe4; }
+  #flyer .box .sub { font: 600 24px var(--sans); color: var(--teal); margin: 4px 0 8px; }
+  #flyer .box.g .sub { color: var(--magenta); }
+  #flyer .box ul { list-style: none; font-size: 24px; line-height: 1.5; color: var(--ink-2); }
+  #flyer .box li::before { content: "♥"; color: var(--magenta); margin-right: 12px; font-size: 20px; }
+  #flyer .box.p li::before { color: var(--teal); }
+  #flyer .strip { position: absolute; left: 30px; right: 30px; top: 1035px; display: flex; justify-content: space-between; }
+  #flyer .strip div { width: 240px; height: 150px; background: #fff; padding: 8px; box-shadow: 0 12px 22px -14px rgba(0,0,0,.55); overflow: hidden; }
+  #flyer .strip div:nth-child(1) { transform: rotate(-3deg); } #flyer .strip div:nth-child(2) { transform: rotate(2deg); }
+  #flyer .strip div:nth-child(3) { transform: rotate(-1.5deg); } #flyer .strip div:nth-child(4) { transform: rotate(3deg); }
+  #flyer .strip img { width: 100%; height: 100%; object-fit: cover; }
+  #flyer .strip img.matted { transform: scale(1.12); }
+  #flyer .foot { position: absolute; left: 40px; right: 40px; bottom: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  #flyer .loc { display: flex; align-items: center; gap: 14px; background: var(--aqua-soft); padding: 16px 30px 16px 22px; border-radius: 40px 10px 36px 12px; }
+  #flyer .loc svg { width: 46px; height: 46px; color: var(--ink); }
+  #flyer .loc small { display: block; font: 600 18px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  #flyer .loc b { font: 600 30px var(--sans); letter-spacing: .04em; }
+  #flyer .msg { display: flex; align-items: center; gap: 18px; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 18px 40px 18px 30px; }
+  #flyer .msg svg { width: 46px; height: 46px; }
+  #flyer .msg b { display: block; font: 600 40px/1 var(--serif); letter-spacing: .04em; }
+  #flyer .msg small { font: 500 19px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #c4d6d2; }
 </style>
 </head>
 <body>
@@ -307,6 +373,73 @@
     <span class="link-sticker">Place the link sticker here</span>
   </div>
 </div><div class="label">Story · Group classes</div></div>
+
+<!-- ============ FLYER COLLAGE (1080 × 1350) ============ -->
+
+<div class="wrapper" data-id="flyer"><div class="d post" id="flyer">
+  <div class="hero-photo"><img src="../assets/olga/olga-hanging-painting.jpg" alt=""></div>
+  <div class="badge">For adults<br>&amp; beginners!</div>
+  <div class="head">
+    <div class="pre">PRIVATE</div>
+    <div class="big">Art Lessons</div>
+    <div class="band">At your home · Erin Mills</div>
+  </div>
+  <div class="icons">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg>Beginner<br>friendly</div>
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Personalized<br>lessons</div>
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M11 15.5c1.3-.7 3.5-1 5.5-1 3 0 5.5 2.2 5.5 5.5"/></svg>1-on-1<br>attention</div>
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>All materials<br>included</div>
+  </div>
+  <div class="by">Taught by <b>Olga Kharchuk</b>,<br>painter &amp; graphic designer</div>
+  <div class="boxes">
+    <div class="box p"><h3>Private lessons</h3><div class="sub">$60 · 90 min · at your home</div>
+      <ul><li>Drawing from scratch</li><li>Painting for enjoyment</li><li>Acrylic &amp; oil techniques</li><li>Colour theory</li><li>Creative exploration</li></ul></div>
+    <div class="box g"><h3>Group classes</h3><div class="sub">Coming in February</div>
+      <ul><li>Tuesdays at 7 pm</li><li>At my studio</li><li>6 weekly classes</li><li>Max 6 people</li><li>Reserve your place now</li></ul></div>
+  </div>
+  <div class="strip">
+    <div><img class="matted" src="../assets/art/tranquility.jpg" alt=""></div>
+    <div><img src="../assets/art/agave-leaves.jpg" alt=""></div>
+    <div><img class="matted" src="../assets/art/petals-of-grace.jpg" alt=""></div>
+    <div><img class="matted" src="../assets/art/velora.jpg" alt=""></div>
+  </div>
+  <div class="foot">
+    <div class="loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><small>Location</small><b>Erin Mills, Mississauga</b></span></div>
+    <div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span><b>Message me</b><small>to book a lesson</small></span></div>
+  </div>
+</div><div class="label">Flyer · collage</div></div>
+
+<!-- ============ FACEBOOK MARKETPLACE (1080 × 1080) ============ -->
+
+<div class="wrapper" data-id="mp-cover"><div class="d square dark" id="mp-cover">
+  <div class="art"><img src="../assets/art/agave-leaves.jpg" alt=""></div>
+  <div class="chip"><img src="../assets/olga/olga-avatar.jpg" alt=""><span>Your teacher<b>Olga Kharchuk</b></span></div>
+  <div class="txt">
+    <div class="eyebrow">Erin Mills · Mississauga</div>
+    <h1>Private art lessons<br><em>at your home</em></h1>
+    <div class="row"><span class="price">$60<small>/ 90 min · all materials included</small></span></div>
+  </div>
+</div><div class="label">Marketplace · 1 cover</div></div>
+
+<div class="wrapper" data-id="mp-teacher"><div class="d square" id="mp-teacher">
+  <img src="../assets/olga/olga-hanging-painting.jpg" alt="">
+  <div class="card">
+    <div class="eyebrow">Meet your teacher</div>
+    <h2>Hi, I'm <em>Olga.</em></h2>
+    <p>Painter and graphic designer in Mississauga. Patient, encouraging lessons for adults and beginners.</p>
+  </div>
+</div><div class="label">Marketplace · 2 teacher</div></div>
+
+<div class="wrapper" data-id="mp-details"><div class="d square paper" id="mp-details">
+  <div class="eyebrow">Art lessons for adults</div>
+  <h1>Learn to paint<br><em>with a working artist</em></h1>
+  <div class="grid">
+    <div class="box"><h3>Private lesson</h3><div class="big">$60</div><p>90 min · one to one<br>at your home<br>Pack of 4 for $220</p></div>
+    <div class="box"><h3>Group classes</h3><div class="soon">Coming in February</div><p>Tuesdays at 7 pm<br>at my studio<br>6 weeks · max 6 people</p></div>
+  </div>
+  <ul><li>Drawing from scratch</li><li>Acrylic and oil</li><li>Colour theory</li><li>No experience needed</li></ul>
+  <div class="foot"><span class="pill pill-ink">Message me to book</span><img class="logo" src="../assets/logo.png" alt=""></div>
+</div><div class="label">Marketplace · 3 details</div></div>
 
 <!-- ============ FACEBOOK COVER (1640 × 624) ============ -->
 
